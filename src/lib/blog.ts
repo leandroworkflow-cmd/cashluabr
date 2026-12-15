@@ -12,6 +12,27 @@ export interface BlogPost {
   published_at: string;
 }
 
+function parseBlogPost(value: unknown): BlogPost | null {
+  if (!value || typeof value !== "object") return null;
+  const row = value as Record<string, unknown>;
+  if (typeof row.slug !== "string" || typeof row.title !== "string") return null;
+  const text = (key: string) => typeof row[key] === "string" ? row[key] as string : "";
+  const refs: BlogPost["deal_refs"] = [];
+  for (const ref of Array.isArray(row.deal_refs) ? row.deal_refs : []) {
+    if (!ref || typeof ref !== "object") continue;
+    if (typeof ref.slug === "string" && typeof ref.title === "string" && typeof ref.preco === "string") {
+      refs.push({ slug: ref.slug, title: ref.title, preco: ref.preco });
+    }
+  }
+  return {
+    slug: row.slug, title: row.title,
+    meta_description: text("meta_description"), excerpt: text("excerpt"), body: text("body"),
+    published_on: text("published_on"), published_at: text("published_at"),
+    tags: Array.isArray(row.tags) ? row.tags.filter((tag): tag is string => typeof tag === "string") : [],
+    deal_refs: refs,
+  };
+}
+
 /** Artigos já publicados, do mais novo para o mais antigo. */
 export async function fetchBlogPosts(limit = 20): Promise<BlogPost[]> {
   const { data, error } = await supabase
@@ -21,7 +42,7 @@ export async function fetchBlogPosts(limit = 20): Promise<BlogPost[]> {
     .limit(limit);
 
   if (error || !data) return [];
-  return data as BlogPost[];
+  return data.map(parseBlogPost).filter((post): post is BlogPost => post !== null);
 }
 
 export async function fetchBlogPost(slug: string): Promise<BlogPost | null> {
@@ -32,7 +53,7 @@ export async function fetchBlogPost(slug: string): Promise<BlogPost | null> {
     .maybeSingle();
 
   if (error || !data) return null;
-  return data as BlogPost;
+  return parseBlogPost(data);
 }
 
 /**
@@ -48,5 +69,5 @@ export async function ensureTodayPost(): Promise<BlogPost | null> {
     console.error("blog-post falhou:", error.message);
     return null;
   }
-  return (data as BlogPost) ?? null;
+  return parseBlogPost(data);
 }

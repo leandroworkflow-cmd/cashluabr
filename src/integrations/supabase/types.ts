@@ -14,6 +14,73 @@ export type Database = {
   }
   public: {
     Tables: {
+      analytics_pageviews: {
+        Row: {
+          created_at: string
+          id: number
+          path: string
+          sid: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          path: string
+          sid: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          path?: string
+          sid?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_pageviews_sid_fkey"
+            columns: ["sid"]
+            isOneToOne: false
+            referencedRelation: "analytics_sessions"
+            referencedColumns: ["sid"]
+          },
+        ]
+      }
+      analytics_sessions: {
+        Row: {
+          active_seconds: number
+          device: string
+          landing_path: string
+          last_seen_at: string
+          pages: number
+          sid: string
+          source: string
+          started_at: string
+          vid: string
+        }
+        ComputedFields: never
+        Insert: {
+          active_seconds?: number
+          device?: string
+          landing_path: string
+          last_seen_at?: string
+          pages?: number
+          sid: string
+          source?: string
+          started_at?: string
+          vid: string
+        }
+        Update: {
+          active_seconds?: number
+          device?: string
+          landing_path?: string
+          last_seen_at?: string
+          pages?: number
+          sid?: string
+          source?: string
+          started_at?: string
+          vid?: string
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           body: string
@@ -293,6 +360,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      analytics_ping: {
+        Args: { _delta: number; _sid: string }
+        Returns: undefined
+      }
+      analytics_summary: { Args: { _days?: number }; Returns: Json }
+      analytics_track: {
+        Args: {
+          _device: string
+          _path: string
+          _sid: string
+          _source: string
+          _vid: string
+        }
+        Returns: undefined
+      }
       increment_short_link_click: {
         Args: { _code: string }
         Returns: undefined

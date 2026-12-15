@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Alimentar a página principal exclusivamente pela nova planilha Google Sheets enviada em 15/12.
+- [ ] Aplicar a migração analytics existente e publicar track e analytics-stats sem verify_jwt.
+- [ ] Cadastrar ANALYTICS_ADMIN_KEY pelo formulário seguro com o valor do usuário.
+
 - [x] Feed principal: juntar Telegram + Shopee (só 1 post do Telegram escondia o resto)
 - [x] Telegram @cashluabrasil: bot admin, webhook ativo, sem erros — aguardando primeira postagem real do usuário (formato: título / preço / link)
 - [ ] Conectar domínio próprio cashlua.com.br (card de conexão DNS reaberto a pedido do usuário)
