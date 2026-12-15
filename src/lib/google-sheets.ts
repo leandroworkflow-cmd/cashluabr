@@ -97,8 +97,19 @@ export function inferCategory(titulo: string): Exclude<Category, "Todos"> {
   return "Eletrônicos";
 }
 
-function parseSheetDate(value: unknown, fallback: Date): string {
+export function parseSheetDate(value: unknown, fallback: Date): string {
   if (!value) return fallback.toISOString();
+  if (typeof value === "string") {
+    const brazilianDate = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (brazilianDate) {
+      const [, day, month, year] = brazilianDate;
+      const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), 12));
+      if (date.getUTCFullYear() === Number(year) && date.getUTCMonth() === Number(month) - 1 && date.getUTCDate() === Number(day)) {
+        return date.toISOString();
+      }
+      return fallback.toISOString();
+    }
+  }
   if (typeof value === "string" && value.startsWith("Date(")) {
     const inner = value.slice(5, -1);
     const [year, month, day] = inner.split(",").map((s) => parseInt(s.trim(), 10));
