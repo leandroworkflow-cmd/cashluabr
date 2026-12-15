@@ -18,42 +18,43 @@ export type Database = {
         Row: {
           body: string
           created_at: string
-          deal_refs: Json
+          deal_refs: NonNullable<Json>
           excerpt: string
           id: string
           meta_description: string
           published_at: string
           published_on: string
           slug: string
-          tags: Json
+          tags: NonNullable<Json>
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
-          deal_refs?: Json
+          deal_refs?: NonNullable<Json>
           excerpt?: string
           id?: string
           meta_description?: string
           published_at?: string
           published_on?: string
           slug: string
-          tags?: Json
+          tags?: NonNullable<Json>
           title: string
           updated_at?: string
         }
         Update: {
           body?: string
           created_at?: string
-          deal_refs?: Json
+          deal_refs?: NonNullable<Json>
           excerpt?: string
           id?: string
           meta_description?: string
           published_at?: string
           published_on?: string
           slug?: string
-          tags?: Json
+          tags?: NonNullable<Json>
           title?: string
           updated_at?: string
         }
@@ -64,18 +65,19 @@ export type Database = {
           body: string
           created_at: string
           deal_id: string | null
-          faq: Json
+          faq: NonNullable<Json>
           id: string
           meta_description: string
           seo_title: string
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
           deal_id?: string | null
-          faq?: Json
+          faq?: NonNullable<Json>
           id?: string
           meta_description: string
           seo_title: string
@@ -86,7 +88,7 @@ export type Database = {
           body?: string
           created_at?: string
           deal_id?: string | null
-          faq?: Json
+          faq?: NonNullable<Json>
           id?: string
           meta_description?: string
           seo_title?: string
@@ -103,6 +105,7 @@ export type Database = {
           id: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmed?: boolean
           created_at?: string
@@ -128,6 +131,7 @@ export type Database = {
           price: number
           slug: string | null
         }
+        ComputedFields: never
         Insert: {
           captured_at?: string
           created_at?: string
@@ -162,6 +166,7 @@ export type Database = {
           synced_at: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           discount?: number
@@ -206,6 +211,7 @@ export type Database = {
           title: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           clicks?: number
           code: string
@@ -247,6 +253,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           chat_id?: number | null
