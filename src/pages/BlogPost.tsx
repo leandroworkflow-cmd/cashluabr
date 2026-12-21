@@ -4,6 +4,7 @@ import { CalendarDays } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/Breadcrumbs";
 import { SEO } from "@/components/SEO";
+import { PageShell } from "@/components/PageShell";
 import { ensureTodayPost, fetchBlogPost, type BlogPost } from "@/lib/blog";
 
 const SITE_URL = "https://www.cashlua.com.br";
@@ -63,14 +64,17 @@ export default function BlogPost() {
 
   if (loading) {
     return (
+      <PageShell>
       <div className="container mx-auto px-4 py-10">
         <p className="text-sm text-muted-foreground">Carregando o artigo…</p>
       </div>
+      </PageShell>
     );
   }
 
   if (!post) {
     return (
+      <PageShell>
       <div className="container mx-auto px-4 py-10">
         <SEO
           title="Artigo não encontrado | CashLua"
@@ -91,6 +95,7 @@ export default function BlogPost() {
           </Link>
         </div>
       </div>
+      </PageShell>
     );
   }
 
@@ -113,7 +118,7 @@ export default function BlogPost() {
   };
 
   return (
-    <>
+    <PageShell>
       <SEO
         title={`${post.title} | CashLua`}
         description={post.meta_description}
@@ -198,6 +203,6 @@ export default function BlogPost() {
           </div>
         </div>
       </article>
-    </>
+    </PageShell>
   );
 }

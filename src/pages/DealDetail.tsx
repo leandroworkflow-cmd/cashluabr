@@ -115,7 +115,7 @@ const DealDetail = () => {
     ? CATEGORY_HUBS.find((h) => h.match(deal))
     : undefined;
 
-  const { data: aiContent } = useDealContent({
+  const { data: aiContent, isFetched: contentFetched } = useDealContent({
     slug: deal?.slug,
     dealId: deal?.id,
     titulo: deal?.titulo,
@@ -144,6 +144,7 @@ const DealDetail = () => {
   if (!deal) {
     return (
       <div className="min-h-screen flex flex-col">
+        <SEO title="Oferta não encontrada | CashLua" description="Esta oferta não está mais disponível." path={`/oferta/${slug}`} noindex />
         <Header search={search} onSearchChange={setSearch} />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center space-y-3">
@@ -214,6 +215,7 @@ const DealDetail = () => {
         image={deal.imagem || undefined}
         type="product"
         jsonLd={jsonLd}
+        noindex={contentFetched && !aiContent?.body}
       />
       <Header search={search} onSearchChange={setSearch} />
 
@@ -296,7 +298,7 @@ const DealDetail = () => {
                 <a
                   href={deal.link}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer sponsored nofollow"
                   className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground font-heading font-bold px-6 py-3 rounded-lg hover:brightness-110 transition-all shadow-sm"
                 >
                   Ir para a loja <ExternalLink className="h-4 w-4" />

@@ -4,6 +4,7 @@ import { CalendarDays, PenLine } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SEO } from "@/components/SEO";
+import { PageShell } from "@/components/PageShell";
 import { ensureTodayPost, fetchBlogPosts, type BlogPost } from "@/lib/blog";
 
 function formatDate(value: string) {
@@ -51,7 +52,7 @@ export default function Blog() {
   }, []);
 
   return (
-    <>
+    <PageShell>
       <SEO
         title="Blog do CashLua | guias, análises e o resumo das ofertas do dia"
         description="Artigos escritos a partir das ofertas reais do CashLua: o que está com desconto de verdade, o que caiu de preço e como comprar melhor."
@@ -134,6 +135,6 @@ export default function Blog() {
           </div>
         </div>
       </div>
-    </>
+    </PageShell>
   );
 }

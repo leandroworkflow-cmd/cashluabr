@@ -7,6 +7,7 @@ const EXPLORE = [
   { to: "/ofertas-shopee", label: "Ofertas da Shopee" },
   { to: "/categorias", label: "Categorias" },
   { to: "/guias", label: "Guias e dicas" },
+  { to: "/blog", label: "Blog" },
 ];
 
 const INSTITUTIONAL = [
