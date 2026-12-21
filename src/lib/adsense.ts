@@ -3,7 +3,7 @@
 // e informados em variáveis de ambiente (veja .env.example). Sem slot, nenhum espaço é reservado.
 
 export const ADSENSE_CLIENT =
-  (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined) || "ca-pub-7054499486507421";
+  (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined) || "ca-pub-8433010900102409";
 
 export const ADSENSE_SLOTS = {
   top: import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined,
